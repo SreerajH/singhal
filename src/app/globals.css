@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #16293d;
+  --navy-soft: #1f3a55;
+  --paper: #f3f0e9;
+  --surface: #fbfaf6;
+  --scrub: #3e6b5a;
+  --scrub-deep: #345a4c;
+  --brass: #a9823c;
+  --ink: #1a1f26;
+  --hairline: #d8d2c4;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(62, 107, 90, 0.18);
+  color: var(--navy);
+}
+
+@layer components {
+  /* Editorial centred / left reading column */
+  .container-page {
+    width: 100%;
+    max-width: var(--max-w, 1120px);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  /* Utility eyebrow — letter-spaced sans, used for section labels */
+  .eyebrow {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* The brass credentials / small-caps line (§ tokens) */
+  .credentials {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  /* Thin rule on paper */
+  .hairline {
+    border-color: var(--hairline);
+  }
+
+  /* Primary action — surgical-green scrub button */
+  .btn-scrub {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--scrub);
+    color: #f4f7f4;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.005em;
+    padding: 0.95rem 1.6rem;
+    border-radius: 10px;
+    min-height: 52px;
+    transition: background-color 0.25s ease;
+  }
+  .btn-scrub:hover {
+    background-color: var(--scrub-deep);
+  }
+
+  /* Outline action on dark */
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #eef1f5;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 10px;
+    min-height: 52px;
+    border: 1px solid rgba(238, 241, 245, 0.35);
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .btn-outline-light:hover {
+    border-color: rgba(238, 241, 245, 0.7);
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Outline action on paper */
+  .btn-outline-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 10px;
+    min-height: 52px;
+    border: 1px solid var(--hairline);
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .btn-outline-ink:hover {
+    border-color: var(--navy);
+    background-color: rgba(22, 41, 61, 0.03);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Visible keyboard focus for accessibility (older patients, keyboard users) */
+:where(a, button):focus-visible {
+  outline: 2px solid var(--scrub);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-navy :where(a, button):focus-visible {
+  outline-color: var(--brass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
